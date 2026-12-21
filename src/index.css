@@ -54,7 +54,25 @@
 
   body {
     @apply bg-[#F8E7C9] text-[#064E3B] font-sans antialiased overflow-x-hidden selection:bg-[#064E3B] selection:text-[#F8E7C9];
-    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-weight: 400;
+  }
+
+  h1 {
+    letter-spacing: -0.02em;
+    line-height: 1.02;
+  }
+
+  h2, h3 {
+    letter-spacing: -0.015em;
+    line-height: 1.08;
   }
 
   /* Custom Champagne & Emerald Scrollbar */
@@ -75,11 +93,13 @@
 
 @layer utilities {
   .font-display {
-    font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-weight: 400;
   }
 
-  .font-mono-code {
-    font-family: 'JetBrains Mono', monospace;
+  .font-serif-editorial {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-weight: 400;
   }
 
   .text-glow-emerald {
@@ -191,5 +211,64 @@
   .animate-ambient-3 {
     animation: ambientDrift3 16s ease-in-out infinite;
     will-change: transform;
+  }
+}
+
+/* Border-only traveling animation (leaves card background & design untouched) */
+@property --border-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes border-trace-spin {
+  to {
+    --border-angle: 360deg;
+  }
+}
+
+.uiverse-border-trace {
+  position: relative;
+}
+
+.uiverse-border-trace::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--border-angle),
+    transparent 0deg,
+    transparent 280deg,
+    rgba(6, 78, 59, 0.25) 315deg,
+    rgba(6, 78, 59, 0.85) 345deg,
+    rgba(6, 78, 59, 0.25) 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 20;
+  animation: border-trace-spin 5s linear infinite;
+}
+
+.uiverse-border-trace:hover::before {
+  animation-duration: 2.8s;
+  background: conic-gradient(
+    from var(--border-angle),
+    transparent 0deg,
+    transparent 240deg,
+    rgba(6, 78, 59, 0.35) 295deg,
+    rgba(6, 78, 59, 1) 340deg,
+    rgba(6, 78, 59, 0.35) 360deg
+  );
+}
+
+@media (max-width: 767px) {
+  .uiverse-border-trace::before {
+    animation-duration: 7s;
   }
 }

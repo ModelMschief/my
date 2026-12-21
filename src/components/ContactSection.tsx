@@ -73,10 +73,10 @@ export const ContactSection = () => {
           transition={{ duration: 0.5 }}
           className="text-center mb-16"
         >
-          <h2 className="font-impact text-4xl sm:text-6xl lg:text-7xl uppercase tracking-tight text-[#064E3B] leading-[0.95]">
+          <h2 className="font-display font-normal text-5xl sm:text-6xl lg:text-[4.6rem] tracking-[-0.015em] text-[#064E3B] leading-[1.05]">
             Get in Touch
           </h2>
-          <p className="text-[#26473D] max-w-2xl mx-auto text-base sm:text-lg mt-3 font-normal">
+          <p className="text-[#26473D] max-w-2xl mx-auto text-base sm:text-lg mt-3 font-normal font-sans leading-[1.65]">
             Ready to architect high-throughput APIs, RAG intelligence, or non-custodial blockchain systems? Let's connect.
           </p>
         </motion.div>
@@ -91,7 +91,7 @@ export const ContactSection = () => {
             className="lg:col-span-5 space-y-4"
           >
             <div className="rounded-2xl bg-[#FFFDF8] border border-[#DFCCA8] p-6 space-y-3.5 shadow-sm text-left">
-              <h3 className="font-display text-lg font-bold text-[#064E3B]">
+              <h3 className="font-display font-normal text-2xl tracking-[-0.015em] leading-[1.1] text-[#064E3B]">
                 Direct Channels
               </h3>
 
@@ -107,7 +107,7 @@ export const ContactSection = () => {
                     <Bot className="w-4 h-4" />
                   </div>
                   <div>
-                    <p className="text-[11px] text-[#4D6D62] font-mono-code">Telegram</p>
+                    <p className="text-[11px] text-[#4D6D62] font-sans">Telegram</p>
                     <p className="text-xs font-semibold text-[#064E3B] group-hover:text-[#043D2E] transition-colors">
                       @gojo16s
                     </p>
@@ -128,7 +128,7 @@ export const ContactSection = () => {
                     <Linkedin className="w-4 h-4" />
                   </div>
                   <div>
-                    <p className="text-[11px] text-[#4D6D62] font-mono-code">LinkedIn</p>
+                    <p className="text-[11px] text-[#4D6D62] font-sans">LinkedIn</p>
                     <p className="text-xs font-semibold text-[#064E3B] group-hover:text-[#043D2E] transition-colors">
                       in/shebin-t-r
                     </p>
@@ -149,7 +149,7 @@ export const ContactSection = () => {
                     <MessageSquare className="w-4 h-4" />
                   </div>
                   <div>
-                    <p className="text-[11px] text-[#4D6D62] font-mono-code">WhatsApp</p>
+                    <p className="text-[11px] text-[#4D6D62] font-sans">WhatsApp</p>
                     <p className="text-xs font-semibold text-[#064E3B] group-hover:text-[#043D2E] transition-colors">
                       +91 9037610098
                     </p>
@@ -168,7 +168,7 @@ export const ContactSection = () => {
                     <Mail className="w-4 h-4" />
                   </div>
                   <div>
-                    <p className="text-[11px] text-[#4D6D62] font-mono-code">Email</p>
+                    <p className="text-[11px] text-[#4D6D62] font-sans">Email</p>
                     <p className="text-xs font-semibold text-[#064E3B] group-hover:text-[#043D2E] transition-colors">
                       shebinraju2021@gmail.com
                     </p>
@@ -189,7 +189,7 @@ export const ContactSection = () => {
                     <Github className="w-4 h-4" />
                   </div>
                   <div>
-                    <p className="text-[11px] text-[#4D6D62] font-mono-code">GitHub</p>
+                    <p className="text-[11px] text-[#4D6D62] font-sans">GitHub</p>
                     <p className="text-xs font-semibold text-[#064E3B] group-hover:text-[#043D2E] transition-colors">
                       github.com/modelmschief
                     </p>
@@ -214,10 +214,10 @@ export const ContactSection = () => {
             >
               <div className="flex items-center justify-between pb-4 border-b border-[#DFCCA8]">
                 <div>
-                  <h3 className="font-display text-xl font-bold text-[#064E3B]">
+                  <h3 className="font-display font-normal text-3xl tracking-[-0.015em] leading-[1.1] text-[#064E3B]">
                     Send Message
                   </h3>
-                  <p className="text-xs font-mono-code text-[#4D6D62] mt-0.5">
+                  <p className="text-xs font-sans text-[#4D6D62] mt-0.5">
                     Select delivery destination
                   </p>
                 </div>
@@ -227,9 +227,9 @@ export const ContactSection = () => {
                   <button
                     type="button"
                     onClick={() => setDispatchMethod('telegram')}
-                    className={`px-3 py-1 rounded-lg text-xs font-mono-code transition-all cursor-pointer ${
+                    className={`px-3 py-1 rounded-lg text-xs font-sans transition-all cursor-pointer ${
                       dispatchMethod === 'telegram'
-                        ? 'bg-[#064E3B] text-[#F8E7C9] font-semibold shadow-xs'
+                        ? 'bg-[#064E3B] text-[#F8E7C9] font-medium shadow-xs'
                         : 'text-[#26473D] hover:text-[#064E3B]'
                     }`}
                   >
@@ -238,9 +238,9 @@ export const ContactSection = () => {
                   <button
                     type="button"
                     onClick={() => setDispatchMethod('email')}
-                    className={`px-3 py-1 rounded-lg text-xs font-mono-code transition-all cursor-pointer ${
+                    className={`px-3 py-1 rounded-lg text-xs font-sans transition-all cursor-pointer ${
                       dispatchMethod === 'email'
-                        ? 'bg-[#064E3B] text-[#F8E7C9] font-semibold shadow-xs'
+                        ? 'bg-[#064E3B] text-[#F8E7C9] font-medium shadow-xs'
                         : 'text-[#26473D] hover:text-[#064E3B]'
                     }`}
                   >
@@ -252,7 +252,7 @@ export const ContactSection = () => {
               {/* Inputs */}
               <div className="space-y-4">
                 <div>
-                  <label className="block text-xs font-mono-code text-[#26473D] mb-1.5">
+                  <label className="block text-xs font-sans font-medium text-[#26473D] mb-1.5">
                     Your Name or Organization
                   </label>
                   <input
@@ -266,7 +266,7 @@ export const ContactSection = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-mono-code text-[#26473D] mb-1.5">
+                  <label className="block text-xs font-sans font-medium text-[#26473D] mb-1.5">
                     Your Contact Email / Handle
                   </label>
                   <input
@@ -280,7 +280,7 @@ export const ContactSection = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-mono-code text-[#26473D] mb-1.5">
+                  <label className="block text-xs font-sans font-medium text-[#26473D] mb-1.5">
                     Project Scope / Details
                   </label>
                   <textarea
@@ -298,7 +298,7 @@ export const ContactSection = () => {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-3.5 px-6 rounded-xl font-mono-code text-sm font-semibold text-[#F8E7C9] bg-[#064E3B] hover:bg-[#043D2E] disabled:opacity-75 disabled:cursor-not-allowed transition-all duration-200 flex items-center justify-center gap-2 shadow-sm cursor-pointer"
+                className="w-full py-3.5 px-6 rounded-xl font-sans text-sm font-medium text-[#F8E7C9] bg-[#064E3B] hover:bg-[#043D2E] disabled:opacity-75 disabled:cursor-not-allowed transition-all duration-200 flex items-center justify-center gap-2 shadow-sm cursor-pointer"
               >
                 {isSubmitting ? (
                   <>

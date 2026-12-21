@@ -70,13 +70,13 @@ export const Navbar: React.FC<NavbarProps> = ({ isRevealed = true }) => {
         <div className="flex items-center gap-4">
           <a
             href="#home"
-            className="group flex items-center gap-2 font-display text-lg sm:text-xl font-bold tracking-tight text-[#064E3B]"
+            className="group flex items-center gap-2 font-display text-2xl sm:text-[1.7rem] font-normal tracking-[-0.015em] leading-[1.05] text-[#064E3B]"
           >
             <div className="w-8 h-8 rounded-lg bg-[#064E3B]/10 border border-[#064E3B]/20 flex items-center justify-center">
               <Terminal className="w-4 h-4 text-[#064E3B]" />
             </div>
-            <span className="tracking-wide">
-              SHEBIN<span className="text-[#064E3B]">.</span>TR
+            <span>
+              Shebin <em className="italic">T R</em>
             </span>
           </a>
         </div>
@@ -89,7 +89,7 @@ export const Navbar: React.FC<NavbarProps> = ({ isRevealed = true }) => {
               <a
                 key={link.href}
                 href={link.href}
-                className={`relative px-4 py-1.5 text-xs font-mono-code transition-all duration-200 rounded-lg ${
+                className={`relative px-4 py-1.5 text-xs font-sans transition-all duration-200 rounded-lg ${
                   isActive
                     ? 'text-[#064E3B] font-semibold bg-[#064E3B]/10 border border-[#064E3B]/20 shadow-xs'
                     : 'text-[#2D4E42] hover:text-[#064E3B] hover:bg-[#064E3B]/5'
@@ -127,7 +127,7 @@ export const Navbar: React.FC<NavbarProps> = ({ isRevealed = true }) => {
             href="./Shebin_TR_Resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            className="ml-2 inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold font-mono-code text-[#064E3B] bg-[#FFFDF8] hover:bg-[#FAF3E5] border border-[#DFCCA8] hover:border-[#064E3B]/40 rounded-xl transition-all shadow-2xs"
+            className="ml-2 inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium font-sans text-[#064E3B] bg-[#FFFDF8] hover:bg-[#FAF3E5] border border-[#DFCCA8] hover:border-[#064E3B]/40 rounded-xl transition-all shadow-2xs"
             title="Download Shebin T R Resume (PDF)"
           >
             <FileText className="w-3.5 h-3.5 text-[#064E3B]" />
@@ -136,7 +136,7 @@ export const Navbar: React.FC<NavbarProps> = ({ isRevealed = true }) => {
 
           <a
             href="#contact"
-            className="ml-1 inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold font-mono-code text-[#F8E7C9] bg-[#064E3B] hover:bg-[#043D2E] rounded-xl transition-all shadow-sm"
+            className="ml-1 inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium font-sans text-[#F8E7C9] bg-[#064E3B] hover:bg-[#043D2E] rounded-xl transition-all shadow-sm"
           >
             <Send className="w-3 h-3 text-[#F8E7C9]" />
             <span>Contact</span>
@@ -168,7 +168,7 @@ export const Navbar: React.FC<NavbarProps> = ({ isRevealed = true }) => {
               key={link.href}
               href={link.href}
               onClick={() => setMobileOpen(false)}
-              className={`block px-4 py-2.5 rounded-xl text-sm font-mono-code transition-colors ${
+              className={`block px-4 py-2.5 rounded-xl text-sm font-sans transition-colors ${
                 activeSection === link.href.slice(1)
                   ? 'text-[#064E3B] bg-[#064E3B]/10 font-semibold'
                   : 'text-[#2D4E42] hover:bg-[#064E3B]/5'
@@ -182,7 +182,7 @@ export const Navbar: React.FC<NavbarProps> = ({ isRevealed = true }) => {
               href="./Shebin_TR_Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 text-xs font-mono-code text-[#064E3B] font-semibold"
+              className="flex items-center gap-1.5 text-xs font-sans text-[#064E3B] font-medium"
             >
               <FileText className="w-4 h-4 text-[#064E3B]" />
               <span>Resume (PDF)</span>
@@ -192,7 +192,7 @@ export const Navbar: React.FC<NavbarProps> = ({ isRevealed = true }) => {
               href="https://github.com/modelmschief"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 text-xs font-mono-code text-[#2D4E42] hover:text-[#064E3B]"
+              className="flex items-center gap-1.5 text-xs font-sans text-[#2D4E42] hover:text-[#064E3B]"
             >
               <Github className="w-4 h-4" />
               <span>GitHub</span>
@@ -202,7 +202,7 @@ export const Navbar: React.FC<NavbarProps> = ({ isRevealed = true }) => {
               href="https://www.linkedin.com/in/shebin-t-r"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 text-xs font-mono-code text-[#064E3B]"
+              className="flex items-center gap-1.5 text-xs font-sans text-[#064E3B]"
             >
               <Linkedin className="w-4 h-4" />
               <span>LinkedIn</span>
@@ -211,7 +211,7 @@ export const Navbar: React.FC<NavbarProps> = ({ isRevealed = true }) => {
           <a
             href="#contact"
             onClick={() => setMobileOpen(false)}
-            className="block text-center mt-2 py-2.5 px-4 rounded-xl bg-[#064E3B] text-[#F8E7C9] font-mono-code text-sm font-semibold"
+            className="block text-center mt-2 py-2.5 px-4 rounded-xl bg-[#064E3B] text-[#F8E7C9] font-sans text-sm font-medium"
           >
             Contact
           </a>

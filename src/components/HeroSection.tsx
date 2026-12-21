@@ -41,18 +41,17 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isRevealed = true }) =
           >
             {/* Main Headline */}
             <div className="space-y-2 sm:space-y-3">
-              <h1 className="font-impact text-5xl sm:text-7xl lg:text-8xl uppercase tracking-tight text-[#064E3B] leading-[0.95] select-none">
-                SHEBIN T R
+              <h1 className="font-display font-normal text-6xl sm:text-8xl lg:text-[6.9rem] tracking-[-0.02em] text-[#064E3B] leading-[1.02] select-none">
+                Shebin <em className="italic">T R</em>
               </h1>
-              <div className="h-9 flex items-center">
-                <span className="text-xl sm:text-2xl font-mono-code text-[#064E3B] mr-2 font-bold">&gt;</span>
+              <div className="h-10 flex items-center">
                 <motion.span
                   key={roleIndex}
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
                   transition={{ duration: 0.3 }}
-                  className="text-xl sm:text-2xl font-semibold font-display text-[#1B3B31]"
+                  className="text-2xl sm:text-[1.85rem] font-normal font-display italic tracking-[-0.015em] leading-[1.1] text-[#1B3B31]"
                 >
                   {ROLES[roleIndex]}
                 </motion.span>
@@ -60,7 +59,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isRevealed = true }) =
             </div>
 
             {/* Narrative Summary with High Readability & Seniority */}
-            <p className="text-base sm:text-lg text-[#26473D] max-w-xl leading-relaxed font-normal">
+            <p className="text-base sm:text-lg text-[#26473D] max-w-xl leading-[1.65] font-normal font-sans">
               AI & Systems Engineer specializing in{' '}
               <span className="text-[#064E3B] font-semibold">computer vision & neural network architectures</span>,{' '}
               <span className="text-[#064E3B] font-semibold">high-dimensional vector retrieval</span>, and{' '}
@@ -71,7 +70,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isRevealed = true }) =
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <a
                 href="#projects"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-medium text-[#F8E7C9] bg-[#064E3B] hover:bg-[#043D2E] transition-all duration-200 shadow-sm font-mono-code"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-medium text-[#F8E7C9] bg-[#064E3B] hover:bg-[#043D2E] transition-all duration-200 shadow-sm font-sans"
               >
                 <span>View Projects</span>
                 <ArrowRight className="w-4 h-4 text-[#F8E7C9]" />
@@ -81,7 +80,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isRevealed = true }) =
                 href="./Shebin_TR_Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-medium text-[#064E3B] bg-[#FFFDF8] hover:bg-[#FAF3E5] border border-[#DFCCA8] hover:border-[#064E3B]/40 transition-all duration-200 font-mono-code shadow-xs"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-medium text-[#064E3B] bg-[#FFFDF8] hover:bg-[#FAF3E5] border border-[#DFCCA8] hover:border-[#064E3B]/40 transition-all duration-200 font-sans shadow-xs"
               >
                 <FileText className="w-4 h-4 text-[#064E3B]" />
                 <span>Resume (PDF)</span>
@@ -89,7 +88,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isRevealed = true }) =
 
               <a
                 href="#contact"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-medium text-[#064E3B] bg-[#FFFDF8] hover:bg-[#FAF3E5] border border-[#DFCCA8] hover:border-[#064E3B]/40 transition-all duration-200 font-mono-code shadow-xs"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-medium text-[#064E3B] bg-[#FFFDF8] hover:bg-[#FAF3E5] border border-[#DFCCA8] hover:border-[#064E3B]/40 transition-all duration-200 font-sans shadow-xs"
               >
                 <Send className="w-4 h-4 text-[#064E3B]" />
                 <span>Get in Touch</span>
@@ -123,25 +122,25 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isRevealed = true }) =
             {/* Engineering Pillars */}
             <div className="pt-6 grid grid-cols-3 gap-3 sm:gap-4 border-t border-[#DFCCA8] max-w-lg">
               <div>
-                <p className="font-display text-sm sm:text-base font-bold text-[#064E3B] flex items-center gap-1.5">
+                <p className="font-display font-normal text-lg sm:text-xl tracking-[-0.015em] leading-[1.1] text-[#064E3B] flex items-center gap-1.5">
                   <Brain className="w-4 h-4 text-[#064E3B] shrink-0" />
                   <span>AI & Vision</span>
                 </p>
-                <p className="text-[11px] text-[#4D6D62] font-mono-code mt-0.5 leading-snug">Neural Nets & Vector RAG</p>
+                <p className="text-[11px] text-[#4D6D62] font-sans mt-0.5 leading-snug">Neural Nets & Vector RAG</p>
               </div>
               <div>
-                <p className="font-display text-sm sm:text-base font-bold text-[#064E3B] flex items-center gap-1.5">
+                <p className="font-display font-normal text-lg sm:text-xl tracking-[-0.015em] leading-[1.1] text-[#064E3B] flex items-center gap-1.5">
                   <Server className="w-4 h-4 text-[#064E3B] shrink-0" />
                   <span>Distributed</span>
                 </p>
-                <p className="text-[11px] text-[#4D6D62] font-mono-code mt-0.5 leading-snug">Async Python & Go</p>
+                <p className="text-[11px] text-[#4D6D62] font-sans mt-0.5 leading-snug">Async Python & Go</p>
               </div>
               <div>
-                <p className="font-display text-sm sm:text-base font-bold text-[#064E3B] flex items-center gap-1.5">
+                <p className="font-display font-normal text-lg sm:text-xl tracking-[-0.015em] leading-[1.1] text-[#064E3B] flex items-center gap-1.5">
                   <Link2 className="w-4 h-4 text-[#064E3B] shrink-0" />
                   <span>Multi-Chain</span>
                 </p>
-                <p className="text-[11px] text-[#4D6D62] font-mono-code mt-0.5 leading-snug">BSC & TON Direct RPC</p>
+                <p className="text-[11px] text-[#4D6D62] font-sans mt-0.5 leading-snug">BSC & TON Direct RPC</p>
               </div>
             </div>
           </motion.div>
