@@ -1,6 +1,7 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState } from 'react';
 import { useIsMobile } from '@/hooks/use-mobile';
+import MagneticButton from '@/components/MagneticButton';
 import {
   Github,
   X,
@@ -474,37 +475,43 @@ export const ProjectsSection = () => {
                   Close
                 </button>
                 {activeModalProject.links.github && (
-                  <a
+                  <MagneticButton
                     href={activeModalProject.links.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#064E3B] text-[#F8E7C9] hover:bg-[#043D2E] text-xs font-sans font-medium transition-colors shadow-sm"
+                    variant="subtle"
+                    icon={<Github className="w-3.5 h-3.5" />}
+                    iconPosition="left"
+                    className="px-4 py-2 rounded-xl bg-gradient-to-b from-[#076049] to-[#043D2E] text-[#F8E7C9] text-xs font-sans font-medium shadow-sm border border-[#0A7A5D]/40"
                   >
-                    <Github className="w-3.5 h-3.5" />
-                    <span>View Repository</span>
-                  </a>
+                    View Repository
+                  </MagneticButton>
                 )}
                 {activeModalProject.links.bot && (
-                  <a
+                  <MagneticButton
                     href={activeModalProject.links.bot}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#064E3B] text-[#F8E7C9] hover:bg-[#043D2E] text-xs font-sans font-medium transition-colors shadow-sm"
+                    variant="subtle"
+                    icon={<Bot className="w-3.5 h-3.5" />}
+                    iconPosition="left"
+                    className="px-4 py-2 rounded-xl bg-gradient-to-b from-[#076049] to-[#043D2E] text-[#F8E7C9] text-xs font-sans font-medium shadow-sm border border-[#0A7A5D]/40"
                   >
-                    <Bot className="w-3.5 h-3.5" />
-                    <span>Test Live Bot</span>
-                  </a>
+                    Test Live Bot
+                  </MagneticButton>
                 )}
                 {activeModalProject.links.live && (
-                  <a
+                  <MagneticButton
                     href={activeModalProject.links.live}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#064E3B] text-[#F8E7C9] hover:bg-[#043D2E] text-xs font-sans font-medium transition-colors shadow-sm"
+                    variant="subtle"
+                    icon={<ExternalLink className="w-3.5 h-3.5" />}
+                    iconPosition="left"
+                    className="px-4 py-2 rounded-xl bg-gradient-to-b from-[#076049] to-[#043D2E] text-[#F8E7C9] text-xs font-sans font-medium shadow-sm border border-[#0A7A5D]/40"
                   >
-                    <ExternalLink className="w-3.5 h-3.5" />
-                    <span>Open Live Demo</span>
-                  </a>
+                    Open Live Demo
+                  </MagneticButton>
                 )}
               </div>
             </motion.div>

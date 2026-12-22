@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { useState, useEffect } from 'react';
 import { Terminal, Send, Menu, X, Github, Linkedin, FileText } from 'lucide-react';
+import MagneticButton from '@/components/MagneticButton';
 
 interface NavbarProps {
   isRevealed?: boolean;
@@ -134,13 +135,16 @@ export const Navbar: React.FC<NavbarProps> = ({ isRevealed = true }) => {
             <span>Resume</span>
           </a>
 
-          <a
+          <MagneticButton
             href="#contact"
-            className="ml-1 inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium font-sans text-[#F8E7C9] bg-[#064E3B] hover:bg-[#043D2E] rounded-xl transition-all shadow-sm"
+            variant="subtle"
+            anchorClassName="ml-1"
+            icon={<Send className="w-3 h-3 text-[#F8E7C9]" />}
+            iconPosition="left"
+            className="px-4 py-2 text-xs font-medium font-sans text-[#F8E7C9] bg-gradient-to-b from-[#076049] to-[#043D2E] border border-[#0A7A5D]/40 shadow-[inset_0_1px_0_rgba(248,231,201,0.2)] rounded-xl transition-colors"
           >
-            <Send className="w-3 h-3 text-[#F8E7C9]" />
-            <span>Contact</span>
-          </a>
+            Contact
+          </MagneticButton>
         </div>
 
         {/* Mobile Hamburger Toggle */}

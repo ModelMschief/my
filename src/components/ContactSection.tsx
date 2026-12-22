@@ -11,6 +11,7 @@ import {
   Github,
   Loader2
 } from 'lucide-react';
+import MagneticButton from '@/components/MagneticButton';
 
 export const ContactSection = () => {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
@@ -295,32 +296,31 @@ export const ContactSection = () => {
               </div>
 
               {/* Submit CTA */}
-              <button
+              <MagneticButton
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-3.5 px-6 rounded-xl font-sans text-sm font-medium text-[#F8E7C9] bg-[#064E3B] hover:bg-[#043D2E] disabled:opacity-75 disabled:cursor-not-allowed transition-all duration-200 flex items-center justify-center gap-2 shadow-sm cursor-pointer"
-              >
-                {isSubmitting ? (
-                  <>
+                variant="primary"
+                fullWidth
+                iconPosition="left"
+                icon={
+                  isSubmitting ? (
                     <Loader2 className="w-4 h-4 text-[#F8E7C9] animate-spin" />
-                    <span>Transmitting to Telegram...</span>
-                  </>
-                ) : submitted ? (
-                  <>
+                  ) : submitted ? (
                     <CheckCircle2 className="w-4 h-4 text-[#F8E7C9]" />
-                    <span>Transmitted to Shebin's Telegram!</span>
-                  </>
-                ) : (
-                  <>
+                  ) : (
                     <Send className="w-4 h-4 text-[#F8E7C9]" />
-                    <span>
-                      {dispatchMethod === 'telegram'
-                        ? 'Dispatch via Telegram'
-                        : 'Dispatch via Email'}
-                    </span>
-                  </>
-                )}
-              </button>
+                  )
+                }
+                className="py-3.5 px-6 rounded-xl font-sans text-sm font-medium text-[#F8E7C9] bg-gradient-to-b from-[#076049] to-[#043D2E] border border-[#0A7A5D]/40 shadow-[inset_0_1px_0_rgba(248,231,201,0.22),inset_0_-1.5px_0_rgba(0,0,0,0.25)] disabled:opacity-75 disabled:cursor-not-allowed cursor-pointer"
+              >
+                {isSubmitting
+                  ? 'Transmitting to Telegram...'
+                  : submitted
+                    ? "Transmitted to Shebin's Telegram!"
+                    : dispatchMethod === 'telegram'
+                      ? 'Dispatch via Telegram'
+                      : 'Dispatch via Email'}
+              </MagneticButton>
             </form>
           </motion.div>
         </div>

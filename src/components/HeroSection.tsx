@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
 import { ArrowRight, Send, Github, Linkedin, Brain, Server, Link2, FileText } from 'lucide-react';
 import AsciiParticleCanvas from '@/components/AsciiParticleCanvas';
+import MagneticButton from '@/components/MagneticButton';
 
 const ROLES = [
   'Computer Vision & Neural Networks',
@@ -68,23 +69,27 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isRevealed = true }) =
 
             {/* Action Buttons */}
             <div className="flex flex-wrap items-center gap-3 pt-2">
-              <a
+              <MagneticButton
                 href="#projects"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-medium text-[#F8E7C9] bg-[#064E3B] hover:bg-[#043D2E] transition-all duration-200 shadow-sm font-sans"
+                variant="primary"
+                icon={<ArrowRight className="w-4 h-4 text-[#F8E7C9]" />}
+                iconPosition="right"
+                className="px-6 py-3 rounded-xl text-sm font-medium text-[#F8E7C9] bg-gradient-to-b from-[#076049] to-[#043D2E] border border-[#0A7A5D]/40 shadow-[inset_0_1px_0_rgba(248,231,201,0.22),inset_0_-1.5px_0_rgba(0,0,0,0.25)] font-sans"
               >
-                <span>View Projects</span>
-                <ArrowRight className="w-4 h-4 text-[#F8E7C9]" />
-              </a>
+                View Projects
+              </MagneticButton>
 
-              <a
+              <MagneticButton
                 href="./Shebin_TR_Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-medium text-[#064E3B] bg-[#FFFDF8] hover:bg-[#FAF3E5] border border-[#DFCCA8] hover:border-[#064E3B]/40 transition-all duration-200 font-sans shadow-xs"
+                variant="subtle"
+                icon={<FileText className="w-4 h-4 text-[#064E3B]" />}
+                iconPosition="left"
+                className="px-5 py-3 rounded-xl text-sm font-medium text-[#064E3B] bg-[#FFFDF8] hover:bg-[#FAF3E5] border border-[#DFCCA8] hover:border-[#064E3B]/40 transition-colors duration-200 font-sans shadow-xs"
               >
-                <FileText className="w-4 h-4 text-[#064E3B]" />
-                <span>Resume (PDF)</span>
-              </a>
+                Resume (PDF)
+              </MagneticButton>
 
               <a
                 href="#contact"
