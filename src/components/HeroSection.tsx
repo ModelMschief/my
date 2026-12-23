@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { useEffect, useState } from 'react';
 import { ArrowRight, Send, Github, Linkedin, Brain, Server, Link2, FileText } from 'lucide-react';
 import AsciiParticleCanvas from '@/components/AsciiParticleCanvas';
@@ -42,20 +42,22 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isRevealed = true }) =
           >
             {/* Main Headline */}
             <div className="space-y-2 sm:space-y-3">
-              <h1 className="font-display font-normal text-6xl sm:text-8xl lg:text-[6.9rem] tracking-[-0.02em] text-[#064E3B] leading-[1.02] select-none">
+              <h1 className="font-display font-normal text-6xl sm:text-8xl lg:text-[6.9rem] tracking-[-0.02em] text-[#064E3B] leading-[1.02]">
                 Shebin <em className="italic">T R</em>
               </h1>
               <div className="h-10 flex items-center">
-                <motion.span
-                  key={roleIndex}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.3 }}
-                  className="text-2xl sm:text-[1.85rem] font-normal font-display italic tracking-[-0.015em] leading-[1.1] text-[#1B3B31]"
-                >
-                  {ROLES[roleIndex]}
-                </motion.span>
+                <AnimatePresence mode="wait">
+                  <motion.span
+                    key={roleIndex}
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.3 }}
+                    className="text-2xl sm:text-[1.85rem] font-normal font-display italic leading-[1.1] text-[#1B3B31]"
+                  >
+                    {ROLES[roleIndex]}
+                  </motion.span>
+                </AnimatePresence>
               </div>
             </div>
 
@@ -127,25 +129,25 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isRevealed = true }) =
             {/* Engineering Pillars */}
             <div className="pt-6 grid grid-cols-3 gap-3 sm:gap-4 border-t border-[#DFCCA8] max-w-lg">
               <div>
-                <p className="font-display font-normal text-lg sm:text-xl tracking-[-0.015em] leading-[1.1] text-[#064E3B] flex items-center gap-1.5">
+                <p className="font-sans font-semibold text-sm sm:text-[15px] leading-[1.2] text-[#064E3B] flex items-center gap-1.5">
                   <Brain className="w-4 h-4 text-[#064E3B] shrink-0" />
-                  <span>AI & Vision</span>
+                  <span>AI &amp; Vision</span>
                 </p>
-                <p className="text-[11px] text-[#4D6D62] font-sans mt-0.5 leading-snug">Neural Nets & Vector RAG</p>
+                <p className="text-[11px] text-[#355348] font-sans mt-1 leading-snug">Neural Nets &amp; Vector RAG</p>
               </div>
               <div>
-                <p className="font-display font-normal text-lg sm:text-xl tracking-[-0.015em] leading-[1.1] text-[#064E3B] flex items-center gap-1.5">
+                <p className="font-sans font-semibold text-sm sm:text-[15px] leading-[1.2] text-[#064E3B] flex items-center gap-1.5">
                   <Server className="w-4 h-4 text-[#064E3B] shrink-0" />
                   <span>Distributed</span>
                 </p>
-                <p className="text-[11px] text-[#4D6D62] font-sans mt-0.5 leading-snug">Async Python & Go</p>
+                <p className="text-[11px] text-[#355348] font-sans mt-1 leading-snug">Async Python &amp; Go</p>
               </div>
               <div>
-                <p className="font-display font-normal text-lg sm:text-xl tracking-[-0.015em] leading-[1.1] text-[#064E3B] flex items-center gap-1.5">
+                <p className="font-sans font-semibold text-sm sm:text-[15px] leading-[1.2] text-[#064E3B] flex items-center gap-1.5">
                   <Link2 className="w-4 h-4 text-[#064E3B] shrink-0" />
                   <span>Multi-Chain</span>
                 </p>
-                <p className="text-[11px] text-[#4D6D62] font-sans mt-0.5 leading-snug">BSC & TON Direct RPC</p>
+                <p className="text-[11px] text-[#355348] font-sans mt-1 leading-snug">BSC &amp; TON Direct RPC</p>
               </div>
             </div>
           </motion.div>

@@ -32,11 +32,11 @@ export const Footer = () => {
               <div className="w-6 h-6 rounded-md bg-[#064E3B]/10 border border-[#064E3B]/20 flex items-center justify-center text-[#064E3B]">
                 <Terminal className="w-3.5 h-3.5" />
               </div>
-              <span className="font-display font-normal text-2xl text-[#064E3B] tracking-[-0.015em] leading-[1.05]">
+              <span className="font-display font-normal text-2xl text-[#064E3B] leading-[1.05]">
                 Shebin <em className="italic">T R</em>
               </span>
             </div>
-            <p className="text-sm font-display font-normal text-[#4D6D62] italic leading-[1.3]">
+            <p className="text-sm font-sans text-[#355348] italic leading-[1.45]">
               "Building things that work. Then making them work better."
             </p>
             <p className="text-xs font-sans text-[#4D6D62] pt-0.5">
@@ -73,24 +73,20 @@ export const Footer = () => {
             })}
           </div>
 
-          {/* Copyright & Live Status */}
+          {/* Copyright & CV */}
           <div className="text-center md:text-right space-y-1.5">
             <div className="flex flex-wrap items-center justify-center md:justify-end gap-2">
               <a
                 href="./Shebin_TR_Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FAF3E5] border border-[#DFCCA8] text-[10px] font-sans font-medium text-[#064E3B] hover:border-[#064E3B]/60 transition-colors shadow-2xs"
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FAF3E5] border border-[#DFCCA8] text-[11px] font-sans font-medium text-[#064E3B] hover:border-[#064E3B]/60 transition-colors shadow-2xs"
               >
                 <FileText className="w-3 h-3 text-[#064E3B]" />
                 <span>Technical CV (PDF)</span>
               </a>
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#064E3B]/10 border border-[#064E3B]/20 text-[10px] font-sans font-medium text-[#064E3B]">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#064E3B] animate-pulse" />
-                <span>ALL SYSTEMS OPERATIONAL</span>
-              </div>
             </div>
-            <p className="text-[11px] font-sans text-[#4D6D62] tabular-nums">
+            <p className="text-[11px] font-sans text-[#355348] tabular-nums">
               © {currentYear} Shebin T R. All rights reserved.
             </p>
           </div>
