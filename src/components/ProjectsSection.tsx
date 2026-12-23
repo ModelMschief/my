@@ -1,6 +1,7 @@
 import { motion, AnimatePresence } from 'framer-motion';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useIsMobile } from '@/hooks/use-mobile';
+import MagneticButton from '@/components/MagneticButton';
 import {
   Github,
   X,
@@ -225,145 +226,280 @@ export const ProjectsSection = () => {
   const [activeModalProject, setActiveModalProject] = useState<Project | null>(null);
   const isMobile = useIsMobile();
 
+  // Modal accessibility: Escape-to-close + body scroll lock
+  useEffect(() => {
+    if (!activeModalProject) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setActiveModalProject(null);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [activeModalProject]);
+
+  const renderProjectCard = (project: Project, index: number, compact = false) => {
+    const num = String(index + 1).padStart(2, '0');
+    const fromLeft = index % 2 === 0;
+
+    return (
+      <motion.div
+        key={project.id}
+        initial={{
+          opacity: 0,
+          x: fromLeft ? (isMobile ? -44 : -92) : (isMobile ? 44 : 92),
+          scale: 0.975,
+        }}
+        whileInView={{
+          opacity: 1,
+          x: 0,
+          scale: 1,
+        }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{
+          duration: isMobile ? 0.65 : 0.95,
+          ease: [0.19, 1, 0.22, 1],
+        }}
+      >
+        <div
+          onClick={() => setActiveModalProject(project)}
+          role="button"
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              setActiveModalProject(project);
+            }
+          }}
+          className="uiverse-border-trace group relative z-10 hover:z-20 overflow-hidden rounded-2xl bg-[#FFFDF8]/78 backdrop-blur-md border border-[#DFCCA8] hover:border-[#064E3B]/55 hover:-translate-y-1.5 hover:scale-[1.022] px-6 sm:px-8 py-6 sm:py-7 shadow-[0_4px_24px_rgba(6,78,59,0.04)] hover:shadow-[0_24px_50px_-10px_rgba(6,78,59,0.16)] cursor-pointer transition-all duration-300 ease-out will-change-transform focus:outline-none focus-visible:ring-2 focus-visible:ring-[#064E3B]/40"
+        >
+          {/* Soft Hover Emerald Glow */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-12 -right-12 w-60 h-60 rounded-full bg-[#064E3B]/[0.07] blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+          />
+
+          <div
+            className={`relative z-10 grid grid-cols-1 gap-4 items-start ${
+              compact
+                ? 'md:grid-cols-12 md:gap-5 md:items-center'
+                : 'lg:grid-cols-12 lg:gap-6 lg:items-center'
+            }`}
+          >
+            {/* Index + Title */}
+            <div
+              className={`${
+                compact ? 'md:col-span-7' : 'lg:col-span-6'
+              } flex items-baseline gap-4 sm:gap-5`}
+            >
+              <span className="text-xs font-sans font-semibold text-[#355348] tabular-nums shrink-0">
+                {num}
+              </span>
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 mb-1">
+                  <span className="text-[11px] font-sans font-medium text-[#355348] tracking-wide uppercase">
+                    {project.category}
+                  </span>
+                  {project.featured && (
+                    <span className="text-[10px] font-sans font-semibold text-[#064E3B] tracking-wider uppercase">
+                      · {project.featuredBadge || 'Flagship'}
+                    </span>
+                  )}
+                </div>
+                <h3
+                  className={`font-display font-normal tracking-[-0.015em] leading-[1.08] text-[#064E3B] ${
+                    compact ? 'text-2xl sm:text-[1.95rem]' : 'text-3xl sm:text-[2.25rem]'
+                  }`}
+                >
+                  {project.title}
+                </h3>
+              </div>
+            </div>
+
+            {/* High-Contrast One-line Outcome */}
+            <div className={`${compact ? 'md:col-span-5' : 'lg:col-span-4'} pl-8 md:pl-0`}>
+              <p className="text-sm text-[#152922] font-sans leading-[1.6]">
+                {project.shortDesc}
+              </p>
+              {compact && (
+                <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-sans font-semibold text-[#064E3B] whitespace-nowrap">
+                    <span>View Architecture</span>
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+                  </span>
+                  <div className="flex items-center gap-3 text-[11px] font-sans font-medium text-[#355348]">
+                    {project.links.github && (
+                      <a
+                        href={project.links.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="hover:text-[#064E3B] transition-colors"
+                      >
+                        GitHub
+                      </a>
+                    )}
+                    {project.links.bot && (
+                      <a
+                        href={project.links.bot}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="hover:text-[#064E3B] font-semibold transition-colors"
+                      >
+                        Live Bot
+                      </a>
+                    )}
+                    {project.links.live && (
+                      <a
+                        href={project.links.live}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="hover:text-[#064E3B] transition-colors"
+                      >
+                        Demo
+                      </a>
+                    )}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Action Arrow + Quick Links (full-width rows) */}
+            {!compact && (
+              <div className="lg:col-span-2 pl-8 lg:pl-0 flex flex-row lg:flex-col items-center lg:items-end justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 text-xs font-sans font-semibold text-[#064E3B] whitespace-nowrap">
+                  <span>View Architecture</span>
+                  <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+                </span>
+                <div className="flex items-center gap-3 text-[11px] font-sans font-medium text-[#355348]">
+                  {project.links.github && (
+                    <a
+                      href={project.links.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="hover:text-[#064E3B] transition-colors"
+                    >
+                      GitHub
+                    </a>
+                  )}
+                  {project.links.bot && (
+                    <a
+                      href={project.links.bot}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="hover:text-[#064E3B] font-semibold transition-colors"
+                    >
+                      Live Bot
+                    </a>
+                  )}
+                  {project.links.live && (
+                    <a
+                      href={project.links.live}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="hover:text-[#064E3B] transition-colors"
+                    >
+                      Demo
+                    </a>
+                  )}
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      </motion.div>
+    );
+  };
+
   return (
     <section id="projects" className="py-20 sm:py-28 relative overflow-hidden">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
-        {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.5 }}
-          className="mb-12 sm:mb-14"
-        >
-          <h2 className="font-display font-normal text-5xl sm:text-6xl lg:text-[4.6rem] tracking-[-0.015em] text-[#064E3B] leading-[1.05]">
-            Production Architectures
-          </h2>
-          <p className="text-[#152922] max-w-2xl text-base sm:text-lg mt-3 font-normal font-sans leading-[1.65]">
-            Selected systems across decentralized execution, neural retrieval, and high-concurrency microservices. Click any row to inspect the architecture blueprint.
-          </p>
-        </motion.div>
+        {/* Top Split: Heading + First 2 Cards (Left) | Tall 3D Cube Stack (Right) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-4 items-stretch mb-4">
+          <div className="lg:col-span-8 flex flex-col">
+            {/* Section Header */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.5 }}
+              className="mb-10 sm:mb-12"
+            >
+              <h2 className="font-display font-normal text-5xl sm:text-6xl lg:text-[4.6rem] tracking-[-0.015em] text-[#064E3B] leading-[1.05]">
+                Production Architectures
+              </h2>
+              <p className="text-[#152922] max-w-2xl text-base sm:text-lg mt-3 font-normal font-sans leading-[1.65]">
+                Selected systems across decentralized execution, neural retrieval, and high-concurrency microservices. Click any row to inspect the architecture blueprint.
+              </p>
+            </motion.div>
 
-        {/* Frosted Horizontal Glass Rows */}
-        <div className="space-y-4">
-          {PROJECTS.map((project, index) => {
-            const num = String(index + 1).padStart(2, '0');
-            const fromLeft = index % 2 === 0;
+            {/* First 2 Frosted Horizontal Glass Rows */}
+            <div className="space-y-4">
+              {PROJECTS.slice(0, 2).map((project, index) =>
+                renderProjectCard(project, index, true),
+              )}
+            </div>
+          </div>
 
-            return (
-              <motion.div
-                key={project.id}
-                initial={{
-                  opacity: 0,
-                  x: fromLeft ? (isMobile ? -60 : -140) : (isMobile ? 60 : 140),
-                  scale: 0.97,
-                }}
-                whileInView={{
-                  opacity: 1,
-                  x: 0,
-                  scale: 1,
-                }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{
-                  duration: isMobile ? 0.65 : 0.95,
-                  ease: [0.19, 1, 0.22, 1],
-                }}
-              >
-                <div
-                  onClick={() => setActiveModalProject(project)}
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      setActiveModalProject(project);
-                    }
-                  }}
-                  className="uiverse-border-trace group relative z-10 hover:z-20 overflow-hidden rounded-2xl bg-[#FFFDF8]/78 backdrop-blur-md border border-[#DFCCA8] hover:border-[#064E3B]/55 hover:-translate-y-1.5 hover:scale-[1.022] px-6 sm:px-8 py-6 sm:py-7 shadow-[0_4px_24px_rgba(6,78,59,0.04)] hover:shadow-[0_24px_50px_-10px_rgba(6,78,59,0.16)] cursor-pointer transition-all duration-300 ease-out will-change-transform focus:outline-none focus-visible:ring-2 focus-visible:ring-[#064E3B]/40"
-                >
-                  {/* Soft Hover Emerald Glow */}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute -top-12 -right-12 w-60 h-60 rounded-full bg-[#064E3B]/[0.07] blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                  />
+          {/* Tall Theme-Matched Isometric Cube Accent spanning Header → Card 02 (desktop only) */}
+          <div
+            className="hidden lg:flex lg:col-span-4 items-center justify-center"
+            aria-hidden="true"
+          >
+            <div className="iso-cubes-stage">
+              <div className="iso-cubes-loop">
+                <div className="iso-cube-item" />
+                <div className="iso-cube-item" />
+                <div className="iso-cube-item" />
+                <div className="iso-cube-item" />
+                <div className="iso-cube-item" />
+                <div className="iso-cube-item" />
+              </div>
+            </div>
+          </div>
+        </div>
 
-                  <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start lg:items-center">
-                    {/* Index + Title */}
-                    <div className="lg:col-span-6 flex items-baseline gap-4 sm:gap-5">
-                      <span className="text-xs font-sans font-semibold text-[#355348] tabular-nums shrink-0">
-                        {num}
-                      </span>
-                      <div className="min-w-0">
-                        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 mb-1">
-                          <span className="text-[11px] font-sans font-medium text-[#355348] tracking-wide uppercase">
-                            {project.category}
-                          </span>
-                          {project.featured && (
-                            <span className="text-[10px] font-sans font-semibold text-[#064E3B] tracking-wider uppercase">
-                              · {project.featuredBadge || 'Flagship'}
-                            </span>
-                          )}
-                        </div>
-                        <h3 className="font-display font-normal text-3xl sm:text-[2.25rem] tracking-[-0.015em] leading-[1.08] text-[#064E3B]">
-                          {project.title}
-                        </h3>
-                      </div>
-                    </div>
+        {/* Full-Width Breaker Card (03 — TON Blockchain Python SDK) */}
+        <div className="mb-4">
+          {PROJECTS.slice(2, 3).map((project) =>
+            renderProjectCard(project, 2, false),
+          )}
+        </div>
 
-                    {/* High-Contrast One-line Outcome */}
-                    <div className="lg:col-span-4 pl-8 lg:pl-0">
-                      <p className="text-sm text-[#152922] font-sans leading-[1.6]">
-                        {project.shortDesc}
-                      </p>
-                    </div>
+        {/* Bottom Split: 3D Dropping Blocks Animation (Left) | Cards 04–06 (Right) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-4 items-stretch">
+          <div
+            className="hidden lg:flex lg:col-span-4 items-center justify-center overflow-hidden"
+            aria-hidden="true"
+          >
+            <div className="uiverse-boxes-loader">
+              <div className="ubl-box ubl-box0"><div /></div>
+              <div className="ubl-box ubl-box1"><div /></div>
+              <div className="ubl-box ubl-box2"><div /></div>
+              <div className="ubl-box ubl-box3"><div /></div>
+              <div className="ubl-box ubl-box4"><div /></div>
+              <div className="ubl-box ubl-box5"><div /></div>
+              <div className="ubl-box ubl-box6"><div /></div>
+              <div className="ubl-box ubl-box7"><div /></div>
+              <div className="ubl-ground"><div /></div>
+            </div>
+          </div>
 
-                    {/* Action Arrow + Quick Links */}
-                    <div className="lg:col-span-2 pl-8 lg:pl-0 flex flex-row lg:flex-col items-center lg:items-end justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 text-xs font-sans font-semibold text-[#064E3B] whitespace-nowrap">
-                        <span>View Architecture</span>
-                        <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
-                      </span>
-                      <div className="flex items-center gap-3 text-[11px] font-sans font-medium text-[#355348]">
-                        {project.links.github && (
-                          <a
-                            href={project.links.github}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={(e) => e.stopPropagation()}
-                            className="hover:text-[#064E3B] transition-colors"
-                          >
-                            GitHub
-                          </a>
-                        )}
-                        {project.links.bot && (
-                          <a
-                            href={project.links.bot}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={(e) => e.stopPropagation()}
-                            className="hover:text-[#064E3B] font-semibold transition-colors"
-                          >
-                            Live Bot
-                          </a>
-                        )}
-                        {project.links.live && (
-                          <a
-                            href={project.links.live}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={(e) => e.stopPropagation()}
-                            className="hover:text-[#064E3B] transition-colors"
-                          >
-                            Demo
-                          </a>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            );
-          })}
+          <div className="lg:col-span-8 space-y-4">
+            {PROJECTS.slice(3).map((project, idx) =>
+              renderProjectCard(project, idx + 3, true),
+            )}
+          </div>
         </div>
       </div>
 
@@ -380,6 +516,9 @@ export const ProjectsSection = () => {
             />
 
             <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="project-modal-title"
               initial={{ opacity: 0, scale: 0.96, y: 15 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 15 }}
@@ -390,10 +529,13 @@ export const ProjectsSection = () => {
                   <span className="text-xs font-sans text-[#064E3B] uppercase font-medium tracking-wider">
                     Architecture Blueprint
                   </span>
-                  <h3 className="font-display font-normal text-3xl tracking-[-0.015em] leading-[1.1] text-[#064E3B] mt-1">
+                  <h3
+                    id="project-modal-title"
+                    className="font-display font-normal text-3xl leading-[1.1] text-[#064E3B] mt-1"
+                  >
                     {activeModalProject.title}
                   </h3>
-                  <p className="text-xs sm:text-sm font-sans text-[#26473D] leading-[1.6] mt-2">
+                  <p className="text-sm font-sans text-[#152922] leading-[1.65] mt-2">
                     {activeModalProject.fullDesc}
                   </p>
                 </div>
@@ -474,37 +616,43 @@ export const ProjectsSection = () => {
                   Close
                 </button>
                 {activeModalProject.links.github && (
-                  <a
+                  <MagneticButton
                     href={activeModalProject.links.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#064E3B] text-[#F8E7C9] hover:bg-[#043D2E] text-xs font-sans font-medium transition-colors shadow-sm"
+                    variant="subtle"
+                    icon={<Github className="w-3.5 h-3.5" />}
+                    iconPosition="left"
+                    className="px-4 py-2 rounded-xl bg-gradient-to-b from-[#076049] to-[#043D2E] text-[#F8E7C9] text-xs font-sans font-medium shadow-sm border border-[#0A7A5D]/40"
                   >
-                    <Github className="w-3.5 h-3.5" />
-                    <span>View Repository</span>
-                  </a>
+                    View Repository
+                  </MagneticButton>
                 )}
                 {activeModalProject.links.bot && (
-                  <a
+                  <MagneticButton
                     href={activeModalProject.links.bot}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#064E3B] text-[#F8E7C9] hover:bg-[#043D2E] text-xs font-sans font-medium transition-colors shadow-sm"
+                    variant="subtle"
+                    icon={<Bot className="w-3.5 h-3.5" />}
+                    iconPosition="left"
+                    className="px-4 py-2 rounded-xl bg-gradient-to-b from-[#076049] to-[#043D2E] text-[#F8E7C9] text-xs font-sans font-medium shadow-sm border border-[#0A7A5D]/40"
                   >
-                    <Bot className="w-3.5 h-3.5" />
-                    <span>Test Live Bot</span>
-                  </a>
+                    Test Live Bot
+                  </MagneticButton>
                 )}
                 {activeModalProject.links.live && (
-                  <a
+                  <MagneticButton
                     href={activeModalProject.links.live}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#064E3B] text-[#F8E7C9] hover:bg-[#043D2E] text-xs font-sans font-medium transition-colors shadow-sm"
+                    variant="subtle"
+                    icon={<ExternalLink className="w-3.5 h-3.5" />}
+                    iconPosition="left"
+                    className="px-4 py-2 rounded-xl bg-gradient-to-b from-[#076049] to-[#043D2E] text-[#F8E7C9] text-xs font-sans font-medium shadow-sm border border-[#0A7A5D]/40"
                   >
-                    <ExternalLink className="w-3.5 h-3.5" />
-                    <span>Open Live Demo</span>
-                  </a>
+                    Open Live Demo
+                  </MagneticButton>
                 )}
               </div>
             </motion.div>

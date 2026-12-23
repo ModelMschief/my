@@ -125,8 +125,8 @@ export const SkillsSection = () => {
                   key={`${activeTab}-${item.id}`}
                   initial={{
                     opacity: 0,
-                    x: fromLeft ? (isMobile ? -60 : -140) : (isMobile ? 60 : 140),
-                    scale: 0.97,
+                    x: fromLeft ? (isMobile ? -44 : -92) : (isMobile ? 44 : 92),
+                    scale: 0.975,
                   }}
                   whileInView={{
                     opacity: 1,

@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import Navbar from '@/components/Navbar';
 import HeroSection from '@/components/HeroSection';
@@ -6,8 +6,16 @@ import SkillsSection from '@/components/SkillsSection';
 import ProjectsSection from '@/components/ProjectsSection';
 import ContactSection from '@/components/ContactSection';
 import Footer from '@/components/Footer';
+import HorizonGateIntro, { shouldPlayHorizonGate } from '@/components/HorizonGateIntro';
 
 const Index = () => {
+  const [introPhase, setIntroPhase] = useState<'closed' | 'draw' | 'open' | 'done'>(() =>
+    shouldPlayHorizonGate() ? 'closed' : 'done',
+  );
+
+  const handleIntroPhase = useCallback((phase: 'closed' | 'draw' | 'open' | 'done') => {
+    setIntroPhase(phase);
+  }, []);
   useEffect(() => {
     // Report visitor telemetry once per browser session
     try {
@@ -36,8 +44,27 @@ const Index = () => {
     }
   }, []);
 
+  const isIntroDone = introPhase === 'done';
+  const isIntroSettling = introPhase === 'open';
+
   return (
-    <div className="min-h-screen bg-[#F8E7C9] text-[#064E3B] relative selection:bg-[#064E3B] selection:text-[#F8E7C9] font-sans">
+    <>
+      <HorizonGateIntro onPhaseChange={handleIntroPhase} />
+      <div
+        className="min-h-screen bg-[#F8E7C9] text-[#064E3B] relative selection:bg-[#064E3B] selection:text-[#F8E7C9] font-sans"
+        style={
+          isIntroDone
+            ? undefined
+            : {
+                transformOrigin: '50% 24%',
+                transform: isIntroSettling ? 'scale(1)' : 'scale(1.032)',
+                transition: isIntroSettling
+                  ? 'transform 980ms cubic-bezier(0.16, 1, 0.3, 1)'
+                  : 'none',
+                willChange: 'transform',
+              }
+        }
+      >
       {/* 1. Visibly Living Luxury Ambient Breathing Layer (Framer Motion RAF Driven) */}
       <div 
         className="fixed inset-0 pointer-events-none z-0 overflow-hidden" 
@@ -120,7 +147,8 @@ const Index = () => {
 
       {/* 4. Footer */}
       <Footer />
-    </div>
+      </div>
+    </>
   );
 };
 

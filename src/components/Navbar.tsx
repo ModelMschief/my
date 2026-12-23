@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { useState, useEffect } from 'react';
 import { Terminal, Send, Menu, X, Github, Linkedin, FileText } from 'lucide-react';
+import MagneticButton from '@/components/MagneticButton';
 
 interface NavbarProps {
   isRevealed?: boolean;
@@ -49,7 +50,6 @@ export const Navbar: React.FC<NavbarProps> = ({ isRevealed = true }) => {
     { href: '#home', label: 'Home' },
     { href: '#skills', label: 'Skills' },
     { href: '#projects', label: 'Projects' },
-    { href: '#contact', label: 'Contact' },
   ];
 
   return (
@@ -70,7 +70,7 @@ export const Navbar: React.FC<NavbarProps> = ({ isRevealed = true }) => {
         <div className="flex items-center gap-4">
           <a
             href="#home"
-            className="group flex items-center gap-2 font-display text-2xl sm:text-[1.7rem] font-normal tracking-[-0.015em] leading-[1.05] text-[#064E3B]"
+            className="group flex items-center gap-2 font-display text-2xl sm:text-[1.7rem] font-normal leading-[1.05] text-[#064E3B]"
           >
             <div className="w-8 h-8 rounded-lg bg-[#064E3B]/10 border border-[#064E3B]/20 flex items-center justify-center">
               <Terminal className="w-4 h-4 text-[#064E3B]" />
@@ -134,13 +134,16 @@ export const Navbar: React.FC<NavbarProps> = ({ isRevealed = true }) => {
             <span>Resume</span>
           </a>
 
-          <a
+          <MagneticButton
             href="#contact"
-            className="ml-1 inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium font-sans text-[#F8E7C9] bg-[#064E3B] hover:bg-[#043D2E] rounded-xl transition-all shadow-sm"
+            variant="subtle"
+            anchorClassName="ml-1"
+            icon={<Send className="w-3 h-3 text-[#F8E7C9]" />}
+            iconPosition="left"
+            className="px-4 py-2 text-xs font-medium font-sans text-[#F8E7C9] bg-gradient-to-b from-[#076049] to-[#043D2E] border border-[#0A7A5D]/40 shadow-[inset_0_1px_0_rgba(248,231,201,0.2)] rounded-xl transition-colors"
           >
-            <Send className="w-3 h-3 text-[#F8E7C9]" />
-            <span>Contact</span>
-          </a>
+            Contact
+          </MagneticButton>
         </div>
 
         {/* Mobile Hamburger Toggle */}
@@ -149,6 +152,7 @@ export const Navbar: React.FC<NavbarProps> = ({ isRevealed = true }) => {
             onClick={() => setMobileOpen(!mobileOpen)}
             className="p-2 rounded-lg bg-[#064E3B]/10 border border-[#DFCCA8] text-[#064E3B] transition-colors"
             aria-label="Toggle menu"
+            aria-expanded={mobileOpen}
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>

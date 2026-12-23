@@ -11,11 +11,12 @@ import {
   Github,
   Loader2
 } from 'lucide-react';
+import MagneticButton from '@/components/MagneticButton';
 
 export const ContactSection = () => {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
-  const [dispatchMethod, setDispatchMethod] = useState<'telegram' | 'email'>('telegram');
-  const [submitted, setSubmitted] = useState(false);
+  const [dispatchMethod, setDispatchMethod] = useState<'email' | 'telegram'>('email');
+  const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'fallback'>('idle');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleFormSubmit = async (e: React.FormEvent) => {
@@ -23,6 +24,7 @@ export const ContactSection = () => {
     if (isSubmitting) return;
 
     setIsSubmitting(true);
+    setSubmitStatus('idle');
     try {
       const res = await fetch('https://fahhh.duckdns.org/portfolio/contact', {
         method: 'POST',
@@ -31,6 +33,7 @@ export const ContactSection = () => {
           name: formData.name,
           contact: formData.email,
           message: formData.message,
+          channel: dispatchMethod,
         }),
       });
 
@@ -38,25 +41,25 @@ export const ContactSection = () => {
         throw new Error('Server returned error status');
       }
 
-      setSubmitted(true);
+      setSubmitStatus('success');
       setFormData({ name: '', email: '', message: '' });
-      setTimeout(() => setSubmitted(false), 5000);
+      setTimeout(() => setSubmitStatus('idle'), 5000);
     } catch {
-      // Graceful client fallback: open direct Telegram / Email client
-      if (dispatchMethod === 'telegram') {
-        const text = encodeURIComponent(
-          `Hi Shebin, I saw your portfolio!\nName: ${formData.name}\nContact: ${formData.email}\nMessage: ${formData.message}`
-        );
-        window.open(`https://t.me/gojo16s?text=${text}`, '_blank');
-      } else {
+      // Graceful client fallback: open direct Email / Telegram client
+      if (dispatchMethod === 'email') {
         const subject = encodeURIComponent(`Portfolio Inquiry from ${formData.name}`);
         const body = encodeURIComponent(
           `Name: ${formData.name}\nContact: ${formData.email}\n\nMessage:\n${formData.message}`
         );
         window.open(`mailto:shebinraju2021@gmail.com?subject=${subject}&body=${body}`, '_blank');
+      } else {
+        const text = encodeURIComponent(
+          `Hi Shebin, I saw your portfolio!\nName: ${formData.name}\nContact: ${formData.email}\nMessage: ${formData.message}`
+        );
+        window.open(`https://t.me/gojo16s?text=${text}`, '_blank');
       }
-      setSubmitted(true);
-      setTimeout(() => setSubmitted(false), 5000);
+      setSubmitStatus('fallback');
+      setTimeout(() => setSubmitStatus('idle'), 6000);
     } finally {
       setIsSubmitting(false);
     }
@@ -91,7 +94,7 @@ export const ContactSection = () => {
             className="lg:col-span-5 space-y-4"
           >
             <div className="rounded-2xl bg-[#FFFDF8] border border-[#DFCCA8] p-6 space-y-3.5 shadow-sm text-left">
-              <h3 className="font-display font-normal text-2xl tracking-[-0.015em] leading-[1.1] text-[#064E3B]">
+              <h3 className="font-display font-normal text-2xl leading-[1.1] text-[#064E3B]">
                 Direct Channels
               </h3>
 
@@ -222,19 +225,8 @@ export const ContactSection = () => {
                   </p>
                 </div>
 
-                {/* Dispatch Mode Selector */}
+                {/* Dispatch Mode Selector (Email first) */}
                 <div className="flex items-center gap-1.5 p-1 rounded-xl bg-[#FAF3E5] border border-[#DFCCA8]">
-                  <button
-                    type="button"
-                    onClick={() => setDispatchMethod('telegram')}
-                    className={`px-3 py-1 rounded-lg text-xs font-sans transition-all cursor-pointer ${
-                      dispatchMethod === 'telegram'
-                        ? 'bg-[#064E3B] text-[#F8E7C9] font-medium shadow-xs'
-                        : 'text-[#26473D] hover:text-[#064E3B]'
-                    }`}
-                  >
-                    Telegram
-                  </button>
                   <button
                     type="button"
                     onClick={() => setDispatchMethod('email')}
@@ -246,81 +238,107 @@ export const ContactSection = () => {
                   >
                     Email
                   </button>
+                  <button
+                    type="button"
+                    onClick={() => setDispatchMethod('telegram')}
+                    className={`px-3 py-1 rounded-lg text-xs font-sans transition-all cursor-pointer ${
+                      dispatchMethod === 'telegram'
+                        ? 'bg-[#064E3B] text-[#F8E7C9] font-medium shadow-xs'
+                        : 'text-[#26473D] hover:text-[#064E3B]'
+                    }`}
+                  >
+                    Telegram
+                  </button>
                 </div>
               </div>
 
               {/* Inputs */}
               <div className="space-y-4">
                 <div>
-                  <label className="block text-xs font-sans font-medium text-[#26473D] mb-1.5">
+                  <label
+                    htmlFor="contact-name"
+                    className="block text-xs font-sans font-medium text-[#26473D] mb-1.5"
+                  >
                     Your Name or Organization
                   </label>
                   <input
+                    id="contact-name"
                     type="text"
                     required
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     placeholder="e.g. Alex Morgan"
-                    className="w-full px-4 py-3 rounded-xl bg-[#FAF3E5] border border-[#DFCCA8] focus:border-[#064E3B] focus:bg-[#FFFDF8] text-sm text-[#064E3B] placeholder:text-[#4D6D62]/60 outline-none transition-all"
+                    className="w-full px-4 py-3 rounded-xl bg-[#FAF3E5] border border-[#C9B38A] focus:border-[#064E3B] focus-visible:ring-2 focus-visible:ring-[#064E3B]/25 focus:bg-[#FFFDF8] text-sm text-[#064E3B] placeholder:text-[#355348]/80 outline-none transition-all"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-sans font-medium text-[#26473D] mb-1.5">
+                  <label
+                    htmlFor="contact-handle"
+                    className="block text-xs font-sans font-medium text-[#26473D] mb-1.5"
+                  >
                     Your Contact Email / Handle
                   </label>
                   <input
+                    id="contact-handle"
                     type="text"
                     required
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     placeholder="e.g. alex@company.com or @alex_tg"
-                    className="w-full px-4 py-3 rounded-xl bg-[#FAF3E5] border border-[#DFCCA8] focus:border-[#064E3B] focus:bg-[#FFFDF8] text-sm text-[#064E3B] placeholder:text-[#4D6D62]/60 outline-none transition-all"
+                    className="w-full px-4 py-3 rounded-xl bg-[#FAF3E5] border border-[#C9B38A] focus:border-[#064E3B] focus-visible:ring-2 focus-visible:ring-[#064E3B]/25 focus:bg-[#FFFDF8] text-sm text-[#064E3B] placeholder:text-[#355348]/80 outline-none transition-all"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-sans font-medium text-[#26473D] mb-1.5">
+                  <label
+                    htmlFor="contact-message"
+                    className="block text-xs font-sans font-medium text-[#26473D] mb-1.5"
+                  >
                     Project Scope / Details
                   </label>
                   <textarea
+                    id="contact-message"
                     rows={4}
                     required
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     placeholder="Describe your backend requirement, RAG pipeline goals, or Web3 scope..."
-                    className="w-full px-4 py-3 rounded-xl bg-[#FAF3E5] border border-[#DFCCA8] focus:border-[#064E3B] focus:bg-[#FFFDF8] text-sm text-[#064E3B] placeholder:text-[#4D6D62]/60 outline-none transition-all resize-none"
+                    className="w-full px-4 py-3 rounded-xl bg-[#FAF3E5] border border-[#C9B38A] focus:border-[#064E3B] focus-visible:ring-2 focus-visible:ring-[#064E3B]/25 focus:bg-[#FFFDF8] text-sm text-[#064E3B] placeholder:text-[#355348]/80 outline-none transition-all resize-none"
                   />
                 </div>
               </div>
 
               {/* Submit CTA */}
-              <button
+              <MagneticButton
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-3.5 px-6 rounded-xl font-sans text-sm font-medium text-[#F8E7C9] bg-[#064E3B] hover:bg-[#043D2E] disabled:opacity-75 disabled:cursor-not-allowed transition-all duration-200 flex items-center justify-center gap-2 shadow-sm cursor-pointer"
-              >
-                {isSubmitting ? (
-                  <>
+                variant="primary"
+                fullWidth
+                iconPosition="left"
+                icon={
+                  isSubmitting ? (
                     <Loader2 className="w-4 h-4 text-[#F8E7C9] animate-spin" />
-                    <span>Transmitting to Telegram...</span>
-                  </>
-                ) : submitted ? (
-                  <>
+                  ) : submitStatus === 'success' ? (
                     <CheckCircle2 className="w-4 h-4 text-[#F8E7C9]" />
-                    <span>Transmitted to Shebin's Telegram!</span>
-                  </>
-                ) : (
-                  <>
+                  ) : (
                     <Send className="w-4 h-4 text-[#F8E7C9]" />
-                    <span>
-                      {dispatchMethod === 'telegram'
-                        ? 'Dispatch via Telegram'
-                        : 'Dispatch via Email'}
-                    </span>
-                  </>
-                )}
-              </button>
+                  )
+                }
+                className="py-3.5 px-6 rounded-xl font-sans text-sm font-medium text-[#F8E7C9] bg-gradient-to-b from-[#076049] to-[#043D2E] border border-[#0A7A5D]/40 shadow-[inset_0_1px_0_rgba(248,231,201,0.22),inset_0_-1.5px_0_rgba(0,0,0,0.25)] disabled:opacity-75 disabled:cursor-not-allowed cursor-pointer"
+              >
+                {isSubmitting
+                  ? 'Sending your message...'
+                  : submitStatus === 'success'
+                    ? dispatchMethod === 'email'
+                      ? 'Inquiry received — I will reply by email!'
+                      : 'Inquiry sent to Telegram!'
+                    : submitStatus === 'fallback'
+                      ? `Server unavailable — opened ${dispatchMethod === 'email' ? 'Email' : 'Telegram'} draft`
+                      : dispatchMethod === 'email'
+                        ? 'Send via Email'
+                        : 'Send via Telegram'}
+              </MagneticButton>
             </form>
           </motion.div>
         </div>
